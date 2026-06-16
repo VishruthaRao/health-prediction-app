@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Health Prediction Records</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <aside class="panel">
+          <div class="brand">
+            <span class="brand-mark">+</span>
+            <div>
+              <h1>Health Prediction</h1>
+              <p>Patient blood test records</p>
+            </div>
+          </div>
+
+          <form id="patientForm" novalidate>
+            <input type="hidden" id="patientId">
+
+            <label>
+              Full Name
+              <input id="fullName" name="full_name" type="text" autocomplete="name" required>
+              <small data-error="full_name"></small>
+            </label>
+
+            <label>
+              Date of Birth
+              <input id="dateOfBirth" name="date_of_birth" type="date" required>
+              <small data-error="date_of_birth"></small>
+            </label>
+
+            <label>
+              Email Address
+              <input id="email" name="email" type="email" autocomplete="email" required>
+              <small data-error="email"></small>
+            </label>
+
+            <div class="grid-3">
+              <label>
+                Glucose
+                <input id="glucose" name="glucose" type="number" min="0" step="0.01" required>
+                <small data-error="glucose"></small>
+              </label>
+              <label>
+                Haemoglobin
+                <input id="haemoglobin" name="haemoglobin" type="number" min="0" step="0.01" required>
+                <small data-error="haemoglobin"></small>
+              </label>
+              <label>
+                Cholesterol
+                <input id="cholesterol" name="cholesterol" type="number" min="0" step="0.01" required>
+                <small data-error="cholesterol"></small>
+              </label>
+            </div>
+
+            <label>
+              Remarks
+              <textarea id="remarks" rows="4" readonly placeholder="Generated after saving a valid record"></textarea>
+            </label>
+
+            <div class="actions">
+              <button class="primary" type="submit" id="saveButton">Save Record</button>
+              <button class="secondary" type="button" id="resetButton">Clear</button>
+            </div>
+          </form>
+        </aside>
+
+        <section class="records">
+          <div class="records-header">
+            <div>
+              <h2>Patient Records</h2>
+              <p id="recordCount">0 records</p>
+            </div>
+            <button class="secondary" type="button" id="refreshButton">Refresh</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>DOB</th>
+                  <th>Email</th>
+                  <th>Glucose</th>
+                  <th>Haemoglobin</th>
+                  <th>Cholesterol</th>
+                  <th>Remarks</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+            <div class="empty" id="emptyState">No patient records yet.</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="rowTemplate">
+      <tr>
+        <td data-cell="full_name"></td>
+        <td data-cell="date_of_birth"></td>
+        <td data-cell="email"></td>
+        <td data-cell="glucose"></td>
+        <td data-cell="haemoglobin"></td>
+        <td data-cell="cholesterol"></td>
+        <td data-cell="remarks" class="remarks-cell"></td>
+        <td>
+          <div class="row-actions">
+            <button class="icon-button" type="button" data-action="edit" title="Edit record">Edit</button>
+            <button class="danger" type="button" data-action="delete" title="Delete record">Delete</button>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

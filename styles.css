@@ -1,0 +1,295 @@
+:root {
+  --bg: #f4f7f6;
+  --surface: #ffffff;
+  --ink: #18211f;
+  --muted: #65716e;
+  --line: #d9e2df;
+  --accent: #107c6f;
+  --accent-dark: #0a5d54;
+  --danger: #b42318;
+  --warning: #f6c453;
+  --shadow: 0 18px 48px rgba(24, 33, 31, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f4f7f6 0%, #eef3fb 48%, #fff8ec 100%);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.shell {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.panel,
+.records {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.panel {
+  padding: 24px;
+  position: sticky;
+  top: 24px;
+}
+
+.brand {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+.brand p,
+.records-header p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #2d3734;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 11px 12px;
+  color: var(--ink);
+  background: #fbfdfc;
+  outline: none;
+}
+
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(16, 124, 111, 0.16);
+}
+
+small {
+  min-height: 16px;
+  color: var(--danger);
+  font-weight: 400;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.actions,
+.records-header,
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.actions {
+  justify-content: flex-end;
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 14px;
+  min-height: 40px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.primary {
+  background: var(--accent);
+  color: white;
+}
+
+.primary:hover {
+  background: var(--accent-dark);
+}
+
+.secondary {
+  background: #e8efed;
+  color: var(--ink);
+}
+
+.secondary:hover {
+  background: #dce6e3;
+}
+
+.danger {
+  background: #fff0ed;
+  color: var(--danger);
+}
+
+.danger:hover {
+  background: #ffe0da;
+}
+
+.icon-button {
+  background: #edf4ff;
+  color: #164b85;
+}
+
+.icon-button:hover {
+  background: #dceaff;
+}
+
+.records {
+  overflow: hidden;
+}
+
+.records-header {
+  justify-content: space-between;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.table-wrap {
+  position: relative;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 980px;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-size: 14px;
+}
+
+th {
+  background: #f7faf9;
+  color: #44504d;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.remarks-cell {
+  max-width: 300px;
+  line-height: 1.45;
+}
+
+.empty {
+  display: none;
+  padding: 42px 24px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty.visible {
+  display: block;
+}
+
+@media (max-width: 1040px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .shell {
+    padding: 14px;
+  }
+
+  .panel,
+  .records-header {
+    padding: 18px;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .actions,
+  .records-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .actions button,
+  .records-header button {
+    width: 100%;
+  }
+}
